@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hidrolisis Garam</title>
+
+<style>
+:root{
+  --green:#2e7d32;
+}
+
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:#ffffff;
+  color:#111;
+}
+
+/* HEADER */
+header{
+  height:90vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:linear-gradient(135deg,#2e7d32,#66bb6a);
+  color:white;
+  position:relative;
+}
+
+header svg{
+  position:absolute;
+  bottom:0;
+  width:100%;
+}
+
+/* NAV */
+nav{
+  position:sticky;
+  top:0;
+  background:#fff;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  padding:12px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+nav button{
+  border:none;
+  padding:10px 16px;
+  border-radius:20px;
+  background:var(--green);
+  color:#fff;
+  cursor:pointer;
+}
+
+/* SECTION */
+section{
+  max-width:900px;
+  margin:80px auto;
+  padding:0 20px;
+}
+
+/* CARD */
+.card{
+  background:#fff;
+  border-left:6px solid var(--green);
+  border-radius:15px;
+  padding:30px;
+  margin-bottom:30px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.1);
+  line-height:1.7;
+}
+
+/* BUTTON */
+.btn{
+  padding:10px 15px;
+  border:none;
+  border-radius:8px;
+  background:var(--green);
+  color:#fff;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+/* ION */
+.ion-box{
+  display:flex;
+  justify-content:center;
+  gap:60px;
+  margin-top:20px;
+}
+
+.ion{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+  font-weight:bold;
+}
+
+.cation{background:#66bb6a;animation:moveL 3s infinite alternate}
+.anion{background:#26a69a;animation:moveR 3s infinite alternate}
+
+@keyframes moveL{from{transform:translateX(0)}to{transform:translateX(-60px)}}
+@keyframes moveR{from{transform:translateX(0)}to{transform:translateX(60px)}}
+
+/* QUIZ */
+.progress{
+  height:8px;
+  background:#ddd;
+  border-radius:5px;
+  margin-top:10px;
+}
+.progress-bar{
+  height:100%;
+  background:var(--green);
+  width:0%;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Hidrolisis Garam</h1>
+<p>Belajar Kimia dengan Nuansa Alam 🌿</p>
+
+<svg viewBox="0 0 1440 320">
+<path fill="#ffffff" d="M0,224L48,202.7C96,181,192,139,288,128C384,117,480,139,576,165.3C672,192,768,224,864,224C960,224,1056,192,1152,176C1248,160,1344,160,1392,160L1440,160L1440,320L0,320Z"></path>
+</svg>
+</header>
+
+<nav>
+<button onclick="go('materi')">Materi</button>
+<button onclick="go('simulasi')">Simulasi</button>
+<button onclick="go('animasi')">Animasi</button>
+<button onclick="go('quiz')">Quiz</button>
+<button onclick="go('profil')">Profil</button>
+</nav>
+
+<section id="materi">
+<div class="card">
+<h2>Pengertian</h2>
+<p>Hidrolisis garam adalah reaksi antara ion-ion penyusun garam dengan air (H₂O) yang menyebabkan larutan memiliki sifat asam, basa, atau netral.</p>
+<p>Ion dari asam lemah atau basa lemah akan bereaksi kembali dengan air dan menghasilkan ion H⁺ atau OH⁻ yang mempengaruhi pH.</p>
+</div>
+
+<div class="card">
+<h2>Jenis Hidrolisis</h2>
+<p>• Asam kuat + basa kuat → Netral</p>
+<p>• Asam lemah + basa kuat → Basa</p>
+<p>• Asam kuat + basa lemah → Asam</p>
+<p>• Asam lemah + basa lemah → Tergantung Ka & Kb</p>
+</div>
+</section>
+
+<section id="simulasi">
+<div class="card" style="text-align:center">
+<h2>Simulasi</h2>
+
+<select id="asam">
+<option value="kuat">Asam Kuat</option>
+<option value="lemah">Asam Lemah</option>
+</select>
+
+<br><br>
+
+<select id="basa">
+<option value="kuat">Basa Kuat</option>
+<option value="lemah">Basa Lemah</option>
+</select>
+
+<br><br>
+
+<button class="btn" onclick="simulasi()">Analisis</button>
+
+<p id="hasil"></p>
+</div>
+</section>
+
+<section id="animasi">
+<div class="card">
+<h2>Animasi Ion</h2>
+<p>Kation dan anion saling tarik karena gaya elektrostatik dan dapat bereaksi dengan air.</p>
+
+<div class="ion-box">
+<div class="ion cation">NH₄⁺</div>
+<div class="ion anion">Cl⁻</div>
+</div>
+
+</div>
+</section>
+
+<section id="quiz">
+<div class="card">
+<h2>Quiz</h2>
+
+<p id="q"></p>
+<div id="a"></div>
+<p id="score"></p>
+
+<div class="progress">
+<div id="bar" class="progress-bar"></div>
+</div>
+
+</div>
+</section>
+
+<section id="profil">
+<div class="card">
+<h2>Profil</h2>
+<p>Ramadhani Dwi Rizki Bacheri</p>
+<p>Kelas XI-3</p>
+<p>SMAN 1 Pasirian</p>
+</div>
+</section>
+
+<script>
+function go(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+/* SIMULASI FIX */
+function simulasi(){
+  let a = document.getElementById("asam").value;
+  let b = document.getElementById("basa").value;
+  let hasil = "";
+  let ket = "";
+
+  if(a==="kuat" && b==="kuat"){
+    hasil="Netral";
+    ket="Tidak terjadi hidrolisis.";
+  }else if(a==="lemah" && b==="kuat"){
+    hasil="Basa";
+    ket="Menghasilkan ion OH⁻.";
+  }else if(a==="kuat" && b==="lemah"){
+    hasil="Asam";
+    ket="Menghasilkan ion H⁺.";
+  }else{
+    hasil="Tergantung";
+    ket="Bergantung Ka & Kb.";
+  }
+
+  document.getElementById("hasil").innerHTML =
+    "<b>Hasil: "+hasil+"</b><br>"+ket;
+}
+
+/* QUIZ FIX */
+const data=[
+{q:"CH3COONa bersifat?",a:["Basa","Asam","Netral"],c:0,exp:"Basa karena asam lemah + basa kuat"},
+{q:"NH4Cl bersifat?",a:["Basa","Asam","Netral"],c:1,exp:"Asam karena basa lemah + asam kuat"}
+];
+
+let i=0;
+
+function load(){
+  let d=data[i];
+  document.getElementById("q").innerText=d.q;
+  document.getElementById("a").innerHTML =
+    d.a.map((x,idx)=>`<button class="btn" onclick="ans(${idx})">${x}</button>`).join("");
+  document.getElementById("bar").style.width=(i/data.length*100)+"%";
+}
+
+function ans(x){
+  let d=data[i];
+  let sc=document.getElementById("score");
+
+  if(x===d.c){
+    sc.innerText="✔ Benar! "+d.exp;
+  }else{
+    sc.innerText="✖ Salah. "+d.exp;
+  }
+
+  setTimeout(()=>{
+    i++;
+    if(i<data.length){
+      load();
+    }else{
+      document.getElementById("q").innerText="Selesai";
+      document.getElementById("a").innerHTML="";
+      document.getElementById("bar").style.width="100%";
+    }
+  },1500);
+}
+
+load();
+</script>
+
+</body>
+</html>
